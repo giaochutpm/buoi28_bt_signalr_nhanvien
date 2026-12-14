@@ -1,0 +1,16 @@
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark px-3">
+    <NavLink class="navbar-brand" href="/">Cybersoft</NavLink>
+    <ul class="navbar-nav me-auto">
+        <li class="nav-item dropdown">
+            <button type="button" class="nav-link dropdown-toggle btn btn-link"
+               @onclick="() => _moMenu = !_moMenu">SignalR - WebSocket</button>
+            <div class="dropdown-menu @(_moMenu ? "show" : "")">
+                <NavLink class="dropdown-item" href="/nhan-vien" @onclick="() => _moMenu = false">CRUD Nhân viên</NavLink>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+@code {
+    private bool _moMenu;
+}

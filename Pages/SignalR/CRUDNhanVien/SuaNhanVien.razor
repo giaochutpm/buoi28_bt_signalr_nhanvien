@@ -1,0 +1,168 @@
+@page "/sua-nhan-vien/{Ma:int}"
+@inject NavigationManager Nav
+@implements IAsyncDisposable
+
+<h3>Sửa nhân viên #@Ma</h3>
+
+@if (!string.IsNullOrEmpty(_loi))
+{
+    <div class="alert alert-danger">@_loi</div>
+}
+
+@if (_model == null || _ctx == null)
+{
+    @if (!_khongTimThay)
+    {
+        <p>Đang tải...</p>
+    }
+    <a class="btn btn-secondary" href="/nhan-vien">Quay lại</a>
+}
+else
+{
+    <EditForm EditContext="_ctx" OnValidSubmit="CapNhatAsync" style="max-width:520px">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label class="form-label">Mã nhân viên</label>
+            <input class="form-control" value="@_model.MaNhanVien" readonly />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Tên nhân viên</label>
+            <input class="form-control @Loi(nameof(NhanVienWSDTO.TenNhanVien))" @bind="_model.TenNhanVien" @bind:event="oninput" @bind:after="GuiBanNhap" />
+            <ValidationMessage For="() => _model.TenNhanVien" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Chức vụ</label>
+            <select class="form-select" @bind="_model.ChucVu" @bind:event="oninput" @bind:after="DoiChucVu">
+                @foreach (var cv in NhanVienWSDTO.BangHeSoChucVu.Keys)
+                {
+                    <option value="@cv">@cv</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Hệ số chức vụ</label>
+            <input class="form-control" value="@_model.HeSoChucVu" readonly />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Lương cơ bản</label>
+            <input type="number" class="form-control @Loi(nameof(NhanVienWSDTO.LuongCoBan))" @bind="_model.LuongCoBan" @bind:event="oninput" @bind:after="GuiBanNhap" />
+            <ValidationMessage For="() => _model.LuongCoBan" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Số giờ làm trong tháng</label>
+            <input type="number" class="form-control @Loi(nameof(NhanVienWSDTO.SoGioLamTrongThang))" @bind="_model.SoGioLamTrongThang" @bind:event="oninput" @bind:after="GuiBanNhap" />
+            <ValidationMessage For="() => _model.SoGioLamTrongThang" />
+        </div>
+        <div class="mb-3">
+            <strong>Tổng lương:</strong> @_model.TongLuongHienThi &nbsp;|&nbsp; <strong>Xếp loại:</strong> @_model.XepLoai
+        </div>
+
+        <button type="submit" class="btn btn-success">Cập nhật</button>
+        <a class="btn btn-secondary" href="/nhan-vien">Quay lại</a>
+    </EditForm>
+}
+
+@code {
+    [Parameter] public int Ma { get; set; }
+
+    private HubConnection? _hub;
+    private NhanVienWSDTO? _model;
+    private EditContext? _ctx;
+    private bool _khongTimThay;
+    private string? _loi;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        _hub = new HubConnectionBuilder()
+            .WithUrl(Nav.ToAbsoluteUri("/nhanvien-hub"))
+            .WithAutomaticReconnect()
+            .Build();
+
+        // Dữ liệu chuẩn từ server: chỉ nhận nếu đúng Ma
+        _hub.On<NhanVienWSDTO>("ReceiveNhanVien", async nv =>
+        {
+            if (nv.MaNhanVien != Ma) return;
+            _khongTimThay = false;
+            ApDung(nv);
+            await InvokeAsync(StateHasChanged);
+        });
+
+        // Bản nháp từ người khác đang gõ: bỏ qua của chính mình, chỉ nhận đúng Ma
+        _hub.On<string, NhanVienWSDTO>("ReceiveEditingNhanVien", async (connId, nv) =>
+        {
+            if (connId == _hub.ConnectionId) return;
+            if (nv.MaNhanVien != Ma) return;
+            ApDung(nv);
+            await InvokeAsync(StateHasChanged);
+        });
+
+        _hub.On<int>("NhanVienNotFound", async ma =>
+        {
+            if (ma != Ma) return;
+            _khongTimThay = true;
+            _loi = $"Không tìm thấy nhân viên có mã {ma}";
+            await InvokeAsync(StateHasChanged);
+        });
+
+        await _hub.StartAsync();
+        await _hub.InvokeAsync("GetNhanVienById", Ma);
+    }
+
+    // Nhận dữ liệu vào model hiện có (giữ EditContext) hoặc tạo mới lần đầu
+    private string Loi(string truong) =>
+        _ctx != null && _model != null && _ctx.GetValidationMessages(new FieldIdentifier(_model, truong)).Any() ? "is-invalid" : "";
+
+    private void ApDung(NhanVienWSDTO nv)
+    {
+        if (_model == null)
+        {
+            _model = nv.Clone();
+            _ctx = new EditContext(_model);
+        }
+        else
+        {
+            _model.CopyFrom(nv);
+        }
+    }
+
+    private async Task DoiChucVu()
+    {
+        if (_model == null) return;
+        _model.HeSoChucVu = NhanVienWSDTO.BangHeSoChucVu.TryGetValue(_model.ChucVu, out var hs) ? hs : 1;
+        await GuiBanNhap();
+    }
+
+    // Gọi mỗi lần gõ phím: kiểm tra hợp lệ + phát bản nháp cho các client khác
+    private async Task GuiBanNhap()
+    {
+        if (_model == null || _ctx == null) return;
+        _ctx.Validate();
+        if (_hub is { State: HubConnectionState.Connected })
+        {
+            await _hub.InvokeAsync("EditingNhanVien", _model);
+        }
+    }
+
+    private async Task CapNhatAsync()
+    {
+        _loi = null;
+        if (_model == null || _hub is not { State: HubConnectionState.Connected }) return;
+
+        var ok = await _hub.InvokeAsync<bool>("UpdateNhanVien", _model);
+        if (!ok)
+        {
+            _loi = "Cập nhật thất bại, dữ liệu không hợp lệ";
+            return;
+        }
+        Nav.NavigateTo("/nhan-vien");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_hub != null) await _hub.DisposeAsync();
+    }
+}

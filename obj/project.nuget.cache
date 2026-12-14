@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "Vq4G9B/xwPc=",
+  "success": true,
+  "projectFilePath": "D:\\Hoc Cybersoft backend\\4. .NET CORE BLAZOR APP\\Buoi28\\buoi28_bt_signalr_nhanvien\\buoi28_bt_signalr_nhanvien.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\trizt\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.14\\microsoft.aspnetcore.app.internal.assets.10.0.14.nupkg.sha512",
+    "C:\\Users\\trizt\\.nuget\\packages\\microsoft.aspnetcore.http.connections.client\\10.0.0\\microsoft.aspnetcore.http.connections.client.10.0.0.nupkg.sha512",
+    "C:\\Users\\trizt\\.nuget\\packages\\microsoft.aspnetcore.signalr.client\\10.0.0\\microsoft.aspnetcore.signalr.client.10.0.0.nupkg.sha512",
+    "C:\\Users\\trizt\\.nuget\\packages\\microsoft.aspnetcore.signalr.client.core\\10.0.0\\microsoft.aspnetcore.signalr.client.core.10.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

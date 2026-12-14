@@ -1,0 +1,47 @@
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\appsettings.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\buoi28_bt_signalr_nhanvien.staticwebassets.runtime.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\buoi28_bt_signalr_nhanvien.staticwebassets.endpoints.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\buoi28_bt_signalr_nhanvien.exe
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\buoi28_bt_signalr_nhanvien.deps.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\buoi28_bt_signalr_nhanvien.runtimeconfig.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\buoi28_bt_signalr_nhanvien.dll
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\buoi28_bt_signalr_nhanvien.pdb
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\Microsoft.AspNetCore.Http.Connections.Client.dll
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.dll
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.Core.dll
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\EmbeddedAttribute.cs
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\ValidatableTypeAttribute.cs
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.csproj.AssemblyReference.cache
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\rpswa.dswa.cache.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.GeneratedMSBuildEditorConfig.editorconfig
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.AssemblyInfoInputs.cache
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.AssemblyInfo.cs
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.csproj.CoreCompileInputs.cache
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.MvcApplicationPartsAssemblyInfo.cache
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.RazorAssemblyInfo.cache
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.RazorAssemblyInfo.cs
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\rjimswa.dswa.cache.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\scopedcss\bundle\buoi28_bt_signalr_nhanvien.styles.css
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\compressed\r3cdi6cy8f-{0}-xmryko9e6j-xmryko9e6j.gz
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\compressed\ukzrz3g7ls-{0}-7d17r9czpp-7d17r9czpp.gz
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\staticwebassets.build.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\staticwebassets.build.json.cache
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\staticwebassets.development.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\swae.build.ex.cache
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_b.5761BD9F.Up2Date
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.dll
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\refint\buoi28_bt_signalr_nhanvien.dll
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.pdb
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\buoi28_bt_signalr_nhanvien.genruntimeconfig.cache
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\ref\buoi28_bt_signalr_nhanvien.dll
+C:\Users\trizt\AppData\Local\Temp\claude\s\266022652955\scratchpad\out\appsettings.json
+C:\Users\trizt\AppData\Local\Temp\claude\s\266022652955\scratchpad\out\buoi28_bt_signalr_nhanvien.staticwebassets.runtime.json
+C:\Users\trizt\AppData\Local\Temp\claude\s\266022652955\scratchpad\out\buoi28_bt_signalr_nhanvien.staticwebassets.endpoints.json
+C:\Users\trizt\AppData\Local\Temp\claude\s\266022652955\scratchpad\out\buoi28_bt_signalr_nhanvien.deps.json
+C:\Users\trizt\AppData\Local\Temp\claude\s\266022652955\scratchpad\out\buoi28_bt_signalr_nhanvien.runtimeconfig.json
+C:\Users\trizt\AppData\Local\Temp\claude\s\266022652955\scratchpad\out\buoi28_bt_signalr_nhanvien.dll
+C:\Users\trizt\AppData\Local\Temp\claude\s\266022652955\scratchpad\out\buoi28_bt_signalr_nhanvien.pdb
+D:\Hoc Cybersoft backend\4. .NET CORE BLAZOR APP\Buoi28\buoi28_bt_signalr_nhanvien\obj\Debug\net10.0\compressed\y10f8d0qr9-{0}-lqarhajl0v-lqarhajl0v.gz

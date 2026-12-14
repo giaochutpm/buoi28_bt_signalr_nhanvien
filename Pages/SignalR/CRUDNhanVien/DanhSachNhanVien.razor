@@ -1,0 +1,106 @@
+@page "/nhan-vien"
+@inject NavigationManager Nav
+@implements IAsyncDisposable
+
+<h3>Danh sách nhân viên (realtime)</h3>
+
+<div class="mb-3">
+    <a class="btn btn-primary" href="/them-nhan-vien">+ Thêm nhân viên</a>
+    <span class="ms-3 badge @(_hub?.State == HubConnectionState.Connected ? "bg-success" : "bg-secondary")">
+        @(_hub?.State.ToString() ?? "Disconnected")
+    </span>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Tên nhân viên</th>
+            <th>Chức vụ</th>
+            <th>Hệ số</th>
+            <th>Lương cơ bản</th>
+            <th>Số giờ làm</th>
+            <th>Tổng lương</th>
+            <th>Xếp loại</th>
+            <th style="width:230px">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var nv in _ds)
+        {
+            <tr>
+                <td>@nv.MaNhanVien</td>
+                <td>@nv.TenNhanVien</td>
+                <td>@nv.ChucVu</td>
+                <td>@nv.HeSoChucVu.ToString("0.##", _vi)</td>
+                <td>@nv.LuongCoBan.ToString("N0", _vi) đ</td>
+                <td>@nv.SoGioLamTrongThang</td>
+                <td>@nv.TongLuongHienThi</td>
+                <td>@nv.XepLoai</td>
+                <td>
+                    @if (_maChoXoa == nv.MaNhanVien)
+                    {
+                        
+                        <button class="btn btn-sm btn-danger" @onclick="() => XacNhanXoa(nv.MaNhanVien)">Chắc chắn xoá?</button>
+                        <button class="btn btn-sm btn-secondary" @onclick="HuyXoa">Huỷ</button>
+                    }
+                    else
+                    {
+                        <a class="btn btn-sm btn-warning" href="/sua-nhan-vien/@nv.MaNhanVien">Sửa</a>
+                        <button class="btn btn-sm btn-outline-danger" @onclick="() => YeuCauXoa(nv.MaNhanVien)">Xoá</button>
+                    }
+                </td>
+            </tr>
+        }
+        @if (_ds.Count == 0)
+        {
+            <tr><td colspan="9" class="text-center text-muted">Chưa có dữ liệu</td></tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private HubConnection? _hub;
+    private List<NhanVienWSDTO> _ds = new();
+    private int? _maChoXoa;
+    private readonly System.Globalization.CultureInfo _vi = new("vi-VN");
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        _hub = new HubConnectionBuilder()
+            .WithUrl(Nav.ToAbsoluteUri("/nhanvien-hub"))
+            .WithAutomaticReconnect()
+            .Build();
+
+        _hub.On<NhanVienWSDTO[]>("ReceiveAllNhanVien", async ds =>
+        {
+            _ds = ds.ToList();
+            _maChoXoa = null;
+            await InvokeAsync(StateHasChanged);
+        });
+
+        await _hub.StartAsync();
+        await _hub.InvokeAsync("GetAllNhanVien");
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void YeuCauXoa(int ma) => _maChoXoa = ma;
+
+    private void HuyXoa() => _maChoXoa = null;
+
+    private async Task XacNhanXoa(int ma)
+    {
+        _maChoXoa = null;
+        if (_hub is { State: HubConnectionState.Connected })
+        {
+            await _hub.InvokeAsync("DeleteNhanVien", ma);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_hub != null) await _hub.DisposeAsync();
+    }
+}

@@ -1,0 +1,113 @@
+@page "/them-nhan-vien"
+@inject NavigationManager Nav
+@implements IAsyncDisposable
+
+<h3>Thêm nhân viên</h3>
+
+<EditForm Model="_nv" OnValidSubmit="LuuAsync" style="max-width:520px">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    @if (!string.IsNullOrEmpty(_loi))
+    {
+        <div class="alert alert-danger">@_loi</div>
+    }
+
+    <div class="mb-3">
+        <label class="form-label">Mã nhân viên</label>
+        <InputNumber class="form-control" @bind-Value="_nv.MaNhanVien" />
+        <ValidationMessage For="() => _nv.MaNhanVien" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Tên nhân viên</label>
+        <InputText class="form-control" @bind-Value="_nv.TenNhanVien" />
+        <ValidationMessage For="() => _nv.TenNhanVien" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Chức vụ</label>
+        <select class="form-select" @bind="_nv.ChucVu" @bind:after="CapNhatHeSo">
+            @foreach (var cv in NhanVienWSDTO.BangHeSoChucVu.Keys)
+            {
+                <option value="@cv">@cv</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Hệ số chức vụ</label>
+        <input class="form-control" value="@_nv.HeSoChucVu.ToString("0.##")" readonly />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Lương cơ bản</label>
+        <InputNumber class="form-control" @bind-Value="_nv.LuongCoBan" />
+        <ValidationMessage For="() => _nv.LuongCoBan" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Số giờ làm trong tháng</label>
+        <InputNumber class="form-control" @bind-Value="_nv.SoGioLamTrongThang" />
+        <ValidationMessage For="() => _nv.SoGioLamTrongThang" />
+    </div>
+    <div class="mb-3">
+        <strong>Tổng lương:</strong> @_nv.TongLuongHienThi &nbsp;|&nbsp; <strong>Xếp loại:</strong> @_nv.XepLoai
+    </div>
+
+    <button type="submit" class="btn btn-success" disabled="@(_hub?.State != HubConnectionState.Connected)">Thêm</button>
+    <a class="btn btn-secondary" href="/nhan-vien">Quay lại</a>
+</EditForm>
+
+@code {
+    private HubConnection? _hub;
+    private NhanVienWSDTO _nv = new() { ChucVu = "Nhân viên", HeSoChucVu = 1 };
+    private List<NhanVienWSDTO> _dsHienCo = new();
+    private string? _loi;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        _hub = new HubConnectionBuilder()
+            .WithUrl(Nav.ToAbsoluteUri("/nhanvien-hub"))
+            .WithAutomaticReconnect()
+            .Build();
+
+        // Lưu danh sách hiện có để kiểm tra trùng mã ngay ở client
+        _hub.On<NhanVienWSDTO[]>("ReceiveAllNhanVien", async ds =>
+        {
+            _dsHienCo = ds.ToList();
+            await InvokeAsync(StateHasChanged);
+        });
+
+        await _hub.StartAsync();
+        await _hub.InvokeAsync("GetAllNhanVien");
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void CapNhatHeSo()
+    {
+        _nv.HeSoChucVu = NhanVienWSDTO.BangHeSoChucVu.TryGetValue(_nv.ChucVu, out var hs) ? hs : 1;
+    }
+
+    private async Task LuuAsync()
+    {
+        _loi = null;
+        if (_hub is not { State: HubConnectionState.Connected }) return;
+
+        if (_dsHienCo.Any(x => x.MaNhanVien == _nv.MaNhanVien))
+        {
+            _loi = $"Mã nhân viên {_nv.MaNhanVien} đã tồn tại";
+            return;
+        }
+
+        var ok = await _hub.InvokeAsync<bool>("InsertNhanVien", _nv);
+        if (!ok)
+        {
+            _loi = "Không thể thêm nhân viên (trùng mã hoặc dữ liệu không hợp lệ)";
+            return;
+        }
+        Nav.NavigateTo("/nhan-vien");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_hub != null) await _hub.DisposeAsync();
+    }
+}
